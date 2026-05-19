@@ -1,4 +1,3 @@
-```markdown
 # 📄 PDF ReAct Agent — 智能私有知识库问答系统
 
 一个基于 **ReAct** 范式 + **RAG** + **RRF 混合检索**的私有 PDF 知识库问答助手。支持本地向量库、多工具扩展（网络搜索、计算器、动态添加 PDF）、友好的 Web UI（Gradio），开箱即用。
@@ -167,53 +166,6 @@ llm_client = LlmClient(
 
 ---
 
-## 📝 使用示例
-
-**问：** 这份报告的核心结论是什么？  
-**答：** （Agent 调用 SearchPDF 检索并返回结论摘要）
-
-**问：** 对比 26粤桥03 和 26粤桥04 这两份债券的发行规模。  
-**答：** （Agent 分别检索两个文件，综合回答）
-
-**问：** 我上传了多少个 PDF？  
-**答：** （Agent 调用 KnowledgeBaseInfo 返回文件列表和数量）
-
-**问：** 计算 15000 * 0.0825  
-**答：** （Agent 调用 Calculator 返回 1237.5）
-
----
-
-## ⚠️ 常见问题
-
-### 1. 首次运行下载 HuggingFace 模型失败？
-
-国内网络可设置镜像（代码中已默认 `HF_ENDPOINT = 'https://hf-mirror.com'`）。如果仍然超时，可手动下载模型放到 `~/.cache/huggingface/` 目录，或关闭代理后重试。
-
-### 2. 向量库加载失败？
-
-删除 `faiss_index/` 文件夹，重新运行 `app.py` 或 `core/agent.py` 会重建索引。
-
-### 3. DeepSeek API 调用 404？
-
-检查 `.env` 中的 `DEEPSEEK_API_BASE` 是否正确（应以 `/v1` 结尾），并确认 API Key 有效且账户有余额。
-
-### 4. 添加 PDF 后无法检索？
-
-`AddPDF` 会自动重建 BM25，但若向量库保存失败，可点击「初始化 Agent」重新加载。
-
----
-
-## 📄 License
-
-MIT License
-
----
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request。
-
----
 
 ## 📬 联系
 
