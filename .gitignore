@@ -1,0 +1,47 @@
+# 环境变量（包含 API Key）
+.env
+
+# 虚拟环境（Python）
+.venv/
+venv/
+env/
+ENV/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 向量库索引（体积大，可重新生成）
+faiss_index/
+
+# Gradio 临时文件
+gradio_cached_examples/
+*.gradio/
+
+# IDE 配置
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+
+# 操作系统生成文件
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 日志文件
+*.log
+
+# 本地 PDF 文件（忽略 pdfs 文件夹下所有 PDF 文件）
+pdfs/*.pdf
+
+
+
+# 临时文件和备份
+*.tmp
+*.bak
+*.swp
+*~
